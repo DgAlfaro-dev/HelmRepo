@@ -1,0 +1,24 @@
+replicaCount: 1
+
+image:
+  repository: postgres
+  tag: "15"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 5432
+
+persistence:
+  enabled: true
+  storageClass: "standard"
+  accessMode: ReadWriteOnce
+  size: 1Gi
+
+auth:
+  username: postgres
+  password: root
+  database: dev-postgres
+
+extraDatabases:
+  - dev-keycloak

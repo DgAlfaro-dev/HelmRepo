@@ -1,0 +1,11 @@
+replicaCount: 1
+image:
+  repository: billypalacios/dummy-service
+  tag: latest
+  pullPolicy: Always
+service:
+  type: ClusterIP
+  port: 3000
+containerPort: 3000
+ingress:
+  enabled: true

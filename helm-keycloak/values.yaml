@@ -1,0 +1,28 @@
+replicaCount: 1
+image:
+  repository: jboss/keycloak
+  tag: "15.0.2"
+  pullPolicy: IfNotPresent
+auth:
+  adminUser: admin
+  adminPassword: adminpassword
+service:
+  type: ClusterIP
+  port: 8080
+database:
+  vendor: postgres
+  hostname: postgresql.default.svc.cluster.local
+  port: "5432"
+  database: dev-keycloak
+  username: postgres
+  password: root
+extraEnv: []
+ingress:
+  internal:
+    enabled: false
+    host: internal.keycloak.corporate.com
+    ingressClass: "nginx-internal"
+  external:
+    enabled: false
+    host: keycloak.corporate.com
+    ingressClass: "nginx"

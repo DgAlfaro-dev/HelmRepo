@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      containers:
+        - name: keycloak
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: DB_VENDOR
+              value: POSTGRES
+            - name: DB_ADDR
+              value: {{ .Values.database.hostname }}
+            - name: DB_PORT
+              value: {{ .Values.database.port }}
+            - name: DB_DATABASE
+              value: {{ .Values.database.database }}
+            - name: DB_USER
+              value: {{ .Values.database.username }}
+            - name: DB_PASSWORD
+              value: {{ .Values.database.password }}
+            - name: KEYCLOAK_USER
+              value: {{ .Values.auth.adminUser }}
+            - name: KEYCLOAK_PASSWORD
+              value: {{ .Values.auth.adminPassword }}

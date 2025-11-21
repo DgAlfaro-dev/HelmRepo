@@ -1,0 +1,29 @@
+deployment:
+  enabled: true
+
+ports:
+  web:
+    redirectTo:
+      port: websecure
+  websecure:
+    tls:
+      enabled: true
+
+ingressRoute:
+  dashboard:
+    enabled: true
+
+providers:
+  kubernetesCRD:
+    enabled: true
+  kubernetesIngress:
+    enabled: true
+
+
+additionalArguments:
+  - "--entrypoints.web.address=:80"
+  - "--entrypoints.websecure.address=:443"
+  - "--certificatesresolvers.myresolver.acme.httpchallenge=true"
+  - "--certificatesresolvers.myresolver.acme.httpchallenge.entrypoint=web"
+  - "--certificatesresolvers.myresolver.acme.email=admin@example.com"
+  - "--certificatesresolvers.myresolver.acme.storage=/data/acme.json"

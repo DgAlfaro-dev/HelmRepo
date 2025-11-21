@@ -1,0 +1,5 @@
+apiVersion: v2
+name: dummy-service
+description: A simple dummy microservice
+version: 0.1.0
+appVersion: "1.0.0"

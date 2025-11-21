@@ -1,0 +1,5 @@
+apiVersion: v2
+name: keycloak
+description: Keycloak Helm Chart
+version: 1.0.0
+appVersion: "22.0.1"

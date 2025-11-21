@@ -1,0 +1,13 @@
+﻿{
+  "spec": {
+    "ports": [
+      {
+        "port": 3000,
+        "targetPort": 80,
+        "protocol": "TCP",
+        "name": "web"
+      }
+    ],
+    "type": "LoadBalancer"
+  }
+}

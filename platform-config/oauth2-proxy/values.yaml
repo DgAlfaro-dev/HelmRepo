@@ -1,0 +1,19 @@
+config:
+  clientID: traefik-client
+  clientSecret: LYr1lVQWnseyD9vd8OBcZUgnOCDlf9DI # <--
+  cookieSecret: "MTIzNDU2Nzg5MDEyMzQ1Ng=="
+  provider: keycloak
+  keycloakConfig:
+    realm: demo
+    authURL: http://keycloak.default.svc.cluster.local:8080
+    emailDomains: ["*"]
+  redirectURL: http://oauth2-proxy.default.svc.cluster.local/oauth2/callback
+extraArgs:
+  whitelist-domain: .default.svc.cluster.local
+  skip-provider-button: true
+ingress:
+  enabled: true
+  path: /oauth2
+  hosts:
+    - dummy.local
+  ingressClassName: nginx

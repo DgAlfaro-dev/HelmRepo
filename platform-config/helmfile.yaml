@@ -1,0 +1,24 @@
+releases:
+  - name: postgresql
+    chart: ../helm-postgresql
+
+  - name: keycloak
+    chart: ../helm-keycloak
+
+  - name: traefik
+    chart: traefik/traefik
+    namespace: traefik
+    version: 26.0.0
+    values:
+      - ../platform-config/traefik/values.yaml
+
+  - name: oauth2-proxy
+    chart: oauth2-proxy/oauth2-proxy
+    namespace: default
+    version: 6.18.0
+    values:
+      - ../platform-config/oauth2-proxy/values.yaml
+
+
+  - name: dummy-service
+    chart: ../helm-dummy

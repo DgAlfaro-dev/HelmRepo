@@ -1,0 +1,20 @@
+{{- if .Values.ingress.external.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: keycloak-external-ingress
+  annotations:
+    kubernetes.io/ingress.class: "{{ .Values.ingress.external.ingressClass | default "nginx" }}"
+spec:
+  rules:
+    - host: {{ .Values.ingress.external.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  number: {{ .Values.service.port }}
+{{- end }}
